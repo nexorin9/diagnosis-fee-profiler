@@ -1,0 +1,85 @@
+# 诊断费用画像比对器配置文件
+# 用于管理异常检测参数、科室分组规则等
+
+# 异常检测参数
+anomaly_detection:
+  # Z-score 阈值：费用偏离均值超过 N 个标准差时判定为异常
+  zscore_threshold: 2.0
+
+  # IQR 倍数：费用超过 Q3 + N*IQR 时判定为异常
+  iqr_multiplier: 1.5
+
+  # 百分位阈值：费用超过 N 百分位时判定为异常
+  percentile_threshold: 90.0
+
+  # 每个诊断组最小样本数，少于此数量则跳过该组的异常检测
+  min_samples: 5
+
+# 排除规则：指定不参与分析的科室或诊断
+exclusions:
+  # 排除的科室代码列表
+  departments: []
+
+  # 排除的诊断组代码列表
+  diagnoses: []
+
+  # 排除的费用类别列表（如 "自费", "体检"）
+  fee_categories: []
+
+# 科室分组规则
+department_rules:
+  # 是否启用科室分组
+  enabled: true
+
+  # 科室分组映射：key 为分组名，value 为科室代码列表
+  groups:
+    内科系统: ["心内科", "呼吸内科", "消化内科", "肾内科", "神经内科"]
+    外科系统: ["普外科", "骨科", "神经外科", "泌尿外科", "心外科"]
+    妇儿系统: ["妇科", "产科", "儿科", "新生儿科"]
+
+# 可视化设置
+visualization:
+  # 默认输出格式: html, png, both
+  default_format: "html"
+
+  # 图表 DPI
+  dpi: 100
+
+  # 图表标题前缀
+  title_prefix: "诊断费用分析"
+
+# 报告设置
+reporting:
+  # 是否启用报告自动生成
+  auto_generate: true
+
+  # 报告输出目录
+  output_dir: "output"
+
+  # 是否包含医生维度分析
+  include_doctor_analysis: true
+
+# 数据验证规则
+data_validation:
+  # 是否启用数据验证
+  enabled: true
+
+  # 允许的最小费用值
+  min_fee: 0
+
+  # 允许的最大费用值
+  max_fee: 1000000
+
+  # 是否允许负数费用
+  allow_negative: false
+
+# 日志设置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # 是否输出到文件
+  file_enabled: true
+
+  # 日志文件路径
+  log_file: "output/analysis.log"

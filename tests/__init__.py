@@ -1,0 +1,1 @@
+# Tests module for diagnosis-fee-profiler

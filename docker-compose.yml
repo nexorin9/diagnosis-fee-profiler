@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  diagnosis-fee-profiler:
+    build: .
+    container_name: diagnosis-fee-profiler
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000 --reload
